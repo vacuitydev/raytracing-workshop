@@ -4,8 +4,9 @@ project(hello)
 ## This makes sure that the dynamic library goes into the build directory automatically.
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+file(GLOB_RECURSE SOURCES "src/*.cpp")
 add_executable(hello 
-    "./src/main.cpp"
+    ${SOURCES}
 )
 find_package(glm CONFIG REQUIRED)
 target_link_libraries(${PROJECT_NAME} PUBLIC glm::glm)

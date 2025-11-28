@@ -5,6 +5,7 @@ using std::endl;
 #include <imgui.h>
 #include <backends/imgui_impl_sdl3.h>
 #include <backends/imgui_impl_sdlrenderer3.h>
+#include "Math.h"
 // #include <SDL3/SDL_main.h>
 
 int WINDOW_WIDTH = 1000;
@@ -19,6 +20,7 @@ SDL_Texture *gSDLTexture;
 
 SDL_Window *gSDLWindow;
 void render();
+uint32_t renderPerPixel(float, float);
 void renderImgui();
 uint32_t UVPixel(float, float);
 bool update()
@@ -55,7 +57,7 @@ void render()
         for (int x = 0; x < VIEWPORT_WIDTH; x++, c++)
         {
             float u = x*1.0/VIEWPORT_WIDTH;
-            auto res = UVPixel(u,v);
+            auto res = renderPerPixel(u,v);
             gFrameBuffer[y*VIEWPORT_WIDTH + x] = res;
         }
     }
@@ -126,6 +128,7 @@ uint32_t UVPixel(float u,float v){
 }
 void renderImgui()
 {
+    vec2 myVector;
     ImGui_ImplSDLRenderer3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
@@ -184,4 +187,37 @@ void renderImgui()
     SDL_RenderClear(gSDLRenderer);
     ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), gSDLRenderer);
     SDL_RenderPresent(gSDLRenderer);
+}
+bool hitsUnitCircle(vec2);
+uint32_t renderPerPixel(float u, float v){
+    // return UVPixel(u,v);
+    vec2 coord{u,v};
+    coord = (coord*2.0f) -1.0f;
+    if(hitsUnitCircle(coord)){
+        return 0xff0000ff;
+    }else{
+        return 0xffffff00;
+    }
+}
+
+uint32_t rgbaUI8ToUI32(uint8_t r, uint8_t g, uint8_t b, uint8_t a){
+    uint32_t result = (a << 24) | (b << 16) | (g << 8) | (r);
+    return result;
+
+}
+bool hitsUnitCircle(vec2 coord){
+    vec3 o{0,0,2.0};
+    vec3 d{coord.x,coord.y,-1.0};
+    d = normalize(d);
+    float radius =0.5;
+    /// Discriminant
+    /// (dx^2 + dy^2)t^2 + 2((oxdx+ oyby))t + (ox^2 + oy^2-r^2) = 0 for 2d
+    /// at^2 + bt + c
+    /// discriminant: b^2-4ac
+    float a = dot(d,d);
+    // float b = (o.x*d.x + o.y*d.y +o.z*d.z)*2;
+    float b = (dot(o, d))*2;
+    float c = dot(o,o)- (radius*radius);
+    float disc = (b*b) - (4*a*c);
+    return !(disc<0);    
 }
