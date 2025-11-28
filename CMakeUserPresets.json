@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "default-vc",
+      "inherits": "vcpkg",
+      "cacheVariables": {
+              "CMAKE_BUILD_TYPE": "Debug",
+              "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "environment": {
+        "VCPKG_ROOT": "D:/dev/vcpkg/"
+      }
+    }
+  ]
+}
