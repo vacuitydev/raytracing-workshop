@@ -1,7 +1,7 @@
 {
     "files.associations": {
         "iostream": "cpp",
-        "xiosbase": "cpp"
-    },
-    "C_Cpp.errorSquiggles": "disabled"
+        "xiosbase": "cpp",
+        "cmath": "cpp"
+    }
 }

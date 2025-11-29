@@ -25,6 +25,9 @@ bool Utils::hitsUnitCircle(vec2 coord){
     float disc = (b*b) - (4*a*c);
     return !(disc<0);    
 }
+uint32_t Utils::vec4ToUI32(vec4 color){
+    return rgbaUI8ToUI32((uint8_t)(color.r*255), (uint8_t)(color.g*255), (uint8_t)(color.b*255), (uint8_t)(color.a*255));
+};
 
 uint32_t Utils::rgbaUI8ToUI32(uint8_t r, uint8_t g, uint8_t b, uint8_t a){
     uint32_t result = (a << 24) | (b << 16) | (g << 8) | (r);

@@ -9,6 +9,12 @@
             "name": "Hello debug",
             "request": "launch",
             "program": "${workspaceFolder}/build/Debug/hello.exe"
+        },
+        {
+            "type": "cppvsdbg",
+            "name": "Rl-hello",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/Release/hello.exe"
         }
     ]
 }

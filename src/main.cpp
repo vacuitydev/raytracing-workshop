@@ -10,7 +10,6 @@ using std::endl;
 #include "Math.h"
 #include "Renderer.h"
 #include "Timer.h"
-// #include <SDL3/SDL_main.h>
 
 int WINDOW_WIDTH = 1000;
 int WINDOW_HEIGHT = 1000*0.7;
@@ -33,6 +32,8 @@ bool update()
     SDL_Event e;
     if (SDL_PollEvent(&e))
     {
+        ImGui_ImplSDL3_ProcessEvent(&e);
+
         if (e.type == SDL_EVENT_QUIT)
         {
             return false;
@@ -160,6 +161,9 @@ void renderImgui()
 
         ImGui::Separator();
         ImGui::Text("Scene settings");
+        ImGui::DragFloat3("Light dir", glm::value_ptr(renderer.lightDir), 1, 0, 0, "%.3f");
+        ImGui::DragFloat("Ambient light", &renderer.ambientLight,0.1f,0,0,"%.1f");
+        ImGui::ColorEdit3("Sphere color", glm::value_ptr(renderer.sphereColor));
     }
     ImGui::EndChild();
 
