@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "iostream": "cpp",
+        "xiosbase": "cpp",
+        "cmath": "cpp",
+        "vector": "cpp"
+    }
+}
